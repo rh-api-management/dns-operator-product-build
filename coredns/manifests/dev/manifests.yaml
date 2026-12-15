@@ -6,6 +6,16 @@ metadata:
     app.kubernetes.io/version: rhcl-1.3
   name: kuadrant-coredns
 ---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  labels:
+    app.kubernetes.io/instance: rhcl
+    app.kubernetes.io/name: coredns
+    app.kubernetes.io/version: rhcl-1.3
+  name: kuadrant-coredns
+  namespace: kuadrant-coredns
+---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRole
 metadata:
@@ -55,7 +65,7 @@ roleRef:
   name: kuadrant-coredns
 subjects:
 - kind: ServiceAccount
-  name: default
+  name: kuadrant-coredns
   namespace: kuadrant-coredns
 ---
 apiVersion: v1
@@ -159,7 +169,7 @@ spec:
         env:
         - name: WATCH_NAMESPACES
           value: ""
-        image: image-rbac-proxy.apps.stone-prd-rh01.pg1f.p1.openshiftapps.com/redhat-user-workloads/api-management-tenant/rhcl-1-4-coredns@sha256:5918f137a332ff04ae555012276a6fe326933d6ad7759863a095f32b64ca30ac
+        image: image-rbac-proxy.apps.stone-prd-rh01.pg1f.p1.openshiftapps.com/redhat-user-workloads/api-management-tenant/rhcl-1-4-coredns@sha256:3c39f107dbd515bc3794ec7d728c9bc1624bb472db4609f45982be16745082e3
         imagePullPolicy: Always
         livenessProbe:
           failureThreshold: 5
@@ -167,7 +177,7 @@ spec:
             path: /health
             port: 8080
             scheme: HTTP
-          initialDelaySeconds: 60
+          initialDelaySeconds: 0
           periodSeconds: 10
           successThreshold: 1
           timeoutSeconds: 5
@@ -188,7 +198,7 @@ spec:
             path: /ready
             port: 8181
             scheme: HTTP
-          initialDelaySeconds: 30
+          initialDelaySeconds: 0
           periodSeconds: 5
           successThreshold: 1
           timeoutSeconds: 5
@@ -207,12 +217,18 @@ spec:
             drop:
             - ALL
           readOnlyRootFilesystem: true
+          runAsGroup: 65532
+          runAsNonRoot: true
+          runAsUser: 65532
+          seccompProfile:
+            type: RuntimeDefault
+        terminationMessagePolicy: FallbackToLogsOnError
         volumeMounts:
         - mountPath: /etc/coredns
           name: config-volume
       securityContext:
         runAsNonRoot: true
-      serviceAccountName: default
+      serviceAccountName: kuadrant-coredns
       terminationGracePeriodSeconds: 30
       volumes:
       - configMap:

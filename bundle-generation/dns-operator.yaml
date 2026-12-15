@@ -4,8 +4,8 @@
 
 # CSV metadata
 csv:
-  name: dns-operator.v1.4.4
-  version: "1.4.4"
+  name: dns-operator.v1.4.5
+  version: "1.4.5"
   displayName: DNS Operator
   description: "Configures how north-south traffic from outside the network is balanced and reaches Gateways."
   icon:
