@@ -8,4 +8,4 @@ resources:
 images:
   - name: quay.io/kuadrant/coredns-kuadrant
     newName: image-rbac-proxy.apps.stone-prd-rh01.pg1f.p1.openshiftapps.com/redhat-user-workloads/api-management-tenant/rhcl-1-4-coredns
-    digest: sha256:5f48f593db165fb6c90116251a5052de719f644c2ba432db0e94eb515c08c790
+    digest: sha256:3c39f107dbd515bc3794ec7d728c9bc1624bb472db4609f45982be16745082e3
